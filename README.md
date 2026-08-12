@@ -8,6 +8,7 @@ Slim Docker image featuring embedded Nut server from [blawar/nut](https://github
 - Very low memory usage.
 - Designed to work on amd64 arch (Linux, Unix).
 - Auto refresh of titles directory.
+- Built-in healthcheck on port 9000.
 - Zero config bundle.
 - Seamless integration for [Tinfoil](https://tinfoil.io/).
 
