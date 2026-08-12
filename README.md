@@ -18,8 +18,27 @@ Slim Docker image featuring embedded Nut server from [blawar/nut](https://github
 docker pull eskwisit/nut-server
 
 # Run image
-docker run -d --name=nut-server -v /path/to/titles:/titles:rw eskwisit/nut-server
+docker run -d --name=nut-server -e NUT_PASSWORD=change-me -v /path/to/titles:/titles:rw eskwisit/nut-server
 ```
+
+## Authentication
+
+Nut requires HTTP basic auth for every request. The container creates
+`conf/users.conf` on first start from `NUT_USERNAME` (defaults to `nut`) and
+`NUT_PASSWORD`. If `NUT_PASSWORD` is unset, a random password is generated and
+printed once to the container logs:
+
+```bash
+docker logs nut-server
+```
+
+Mount the conf volume or set both variables to keep the credentials stable
+across container recreations. Nut sends credentials over plain HTTP, so expose
+it on a trusted network or behind a TLS reverse proxy only.
+
+Local drive access is disabled (`"enableLocalDriveAccess": 0` in `conf/nut.conf`)
+so clients can only browse the configured title paths. Enabling it lets any
+authenticated client read arbitrary files from the container.
 
 ## Volumes
 
